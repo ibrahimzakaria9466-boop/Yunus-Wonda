@@ -31,8 +31,24 @@ if ("IntersectionObserver" in window) {
       if (active) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     });
-  }, { rootMargin: "-22% 0px -62% 0px", threshold: [0, .15, .35, .6] });
+  }, { rootMargin: "-24% 0px -60% 0px", threshold: [0, .15, .35, .6] });
   sections.forEach(section => observer.observe(section));
+} else {
+  const updateActiveLink = () => {
+    const marker = window.scrollY + window.innerHeight * .35;
+    let current = sections[0];
+    sections.forEach(section => {
+      if (section.offsetTop <= marker) current = section;
+    });
+    navLinks.forEach(link => {
+      const active = link.getAttribute("href") === "#" + current?.id;
+      link.classList.toggle("active", active);
+      if (active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  };
+  window.addEventListener("scroll", updateActiveLink, { passive: true });
+  updateActiveLink();
 }
 
 const year = document.querySelector("#year");
