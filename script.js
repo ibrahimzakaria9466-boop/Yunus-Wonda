@@ -3,21 +3,37 @@ const navigation = document.querySelector(".main-nav");
 const navLinks = [...document.querySelectorAll(".nav-link")];
 const sections = navLinks.map(link => document.querySelector(link.getAttribute("href"))).filter(Boolean);
 
+function closeNavigation() {
+  navigation?.classList.remove("open");
+  menuButton?.setAttribute("aria-expanded", "false");
+  menuButton?.setAttribute("aria-label", "Buka navigasi");
+}
+
 menuButton?.addEventListener("click", () => {
   const isOpen = navigation.classList.toggle("open");
   menuButton.setAttribute("aria-expanded", String(isOpen));
+  menuButton.setAttribute("aria-label", isOpen ? "Tutup navigasi" : "Buka navigasi");
 });
 
-navLinks.forEach(link => link.addEventListener("click", () => {
-  navigation.classList.remove("open");
-  menuButton?.setAttribute("aria-expanded", "false");
-}));
+navLinks.forEach(link => link.addEventListener("click", closeNavigation));
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeNavigation();
+});
 
-const observer = new IntersectionObserver(entries => {
-  const visible = entries.filter(entry => entry.isIntersecting).sort((a,b) => b.intersectionRatio-a.intersectionRatio)[0];
-  if (!visible) return;
-  navLinks.forEach(link => link.classList.toggle("active", link.getAttribute("href") === "#" + visible.target.id));
-}, { rootMargin: "-25% 0px -60% 0px", threshold: [0, .15, .35, .6] });
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    const visible = entries.filter(entry => entry.isIntersecting)
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (!visible) return;
+    navLinks.forEach(link => {
+      const active = link.getAttribute("href") === "#" + visible.target.id;
+      link.classList.toggle("active", active);
+      if (active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }, { rootMargin: "-22% 0px -62% 0px", threshold: [0, .15, .35, .6] });
+  sections.forEach(section => observer.observe(section));
+}
 
-sections.forEach(section => observer.observe(section));
-document.querySelector("#year").textContent = new Date().getFullYear();
+const year = document.querySelector("#year");
+if (year) year.textContent = new Date().getFullYear();
