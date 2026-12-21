@@ -1,36 +1,48 @@
-# Yunus Wonda — Profil & Pengabdian
+# Yunus Wonda — Ruang Pribadi
 
-Website publik berupa ruang profil dan dokumentasi perjalanan pengabdian Dr. Yunus Wonda, S.H., M.H., Bupati Kabupaten Jayapura periode 2025–2030.
+Website ini dirancang sebagai ruang pribadi Yunus Wonda untuk berbagi identitas, pemikiran, cerita, pengalaman, video, foto, aktivitas, dan publikasi. Website ini bukan portal resmi Pemerintah Kabupaten Jayapura.
 
-## Struktur proyek
+## Arah pengalaman
 
-- `index.html` — halaman utama dan konten publik
-- `styles.css` — desain responsif
-- `script.js` — navigasi mobile dan penanda bagian aktif
+- Personal website dengan pendekatan editorial dan media digital.
+- Navbar sticky di desktop dan ponsel, dengan penanda bagian aktif.
+- Bagian Tentang, Pemikiran, Cerita, Video, Galeri, Aktivitas, Publikasi, dan komunikasi.
+- Tidak menampilkan biodata atau pernyataan yang belum diperiksa sebagai fakta.
+- Materi pribadi harus berasal dari atau disetujui oleh pihak yang bersangkutan.
+- Desain publik dipisahkan dari sistem admin; seluruh konten nantinya dikelola melalui CMS.
+
+## Struktur repository
+
+- index.html — halaman publik.
+- styles.css — desain responsif dan identitas visual.
+- script.js — navigasi mobile, penanda bagian aktif, dan tahun footer.
+- assets/images/ — folder aset gambar.
+- CMS-ARCHITECTURE.md — spesifikasi modul, model data, peran admin, keamanan, dan arsitektur CMS.
 
 ## Menjalankan secara lokal
 
-Buka `index.html` di browser, atau jalankan server statis dari folder proyek.
+Buka index.html di browser atau jalankan server statis dari folder proyek. Website saat ini merupakan fondasi frontend statis.
 
-## Deployment
+## Status fitur
 
-Proyek ini menggunakan HTML, CSS, dan JavaScript tanpa proses build. Untuk Cloudflare Pages, gunakan:
-- Framework preset: None
-- Build command: kosong
-- Build output directory: `/` (root repository)
+| Fitur | Status |
+|---|---|
+| Fondasi website publik | Tersedia |
+| Tampilan responsif | Tersedia |
+| Navbar sticky dan active state | Tersedia |
+| Modul visual untuk konten personal | Tersedia sebagai struktur awal |
+| Konten dinamis dari database | Belum diimplementasikan |
+| Login dan dashboard admin | Belum diimplementasikan |
+| CRUD konten dan media | Belum diimplementasikan |
+| Upload foto/video | Belum diimplementasikan |
+| Formulir komunikasi aktif | Belum diimplementasikan |
 
-Jika ingin mengikuti pola folder output `public`, pindahkan ketiga file publik ke folder `public/` dan atur output directory menjadi `public`.
+## CMS dan deployment
 
-## Catatan verifikasi konten
+Semua konten publik ditargetkan dapat dibuat, diedit, disimpan sebagai draf, dipratinjau, diterbitkan, diarsipkan, dan dihapus melalui admin. Admin juga perlu mengelola navigasi, kategori, media, dan pengaturan website.
 
-Konten awal dirangkum dari sumber terbuka dan tautan rujukan dicantumkan pada halaman. Informasi biografi yang belum didukung sumber resmi atau belum dikonfirmasi tidak boleh dianggap final. Halaman profil pada domain demo Pemerintah Kabupaten Jayapura secara eksplisit menyatakan bahwa kontennya sementara dan belum terverifikasi resmi.
+Spesifikasi teknis ada di CMS-ARCHITECTURE.md. Backend, database, object storage, dan deployment belum dipilih atau dikonfigurasi. Jangan mengasumsikan target hosting proyek lain berlaku untuk repository ini.
 
-Sebelum website dipublikasikan sebagai kanal resmi, pastikan ada persetujuan pihak yang bersangkutan, verifikasi biodata, foto, riwayat jabatan, dan kanal kontak. Website ini belum memiliki backend, CMS, formulir kontak aktif, atau ruang admin.
+## Verifikasi dan etika publikasi
 
-## Sumber awal
-
-- [Pemerintah Kabupaten Jayapura — pidato pertama Bupati](https://jayapurakab.go.id/inilah-harapan-bupati-yunus-wonda-pada-pidato-pertamanya-dalam-paripurna-dpr/)
-- [Pemerintah Kabupaten Jayapura — ajakan membangun daerah](https://jayapurakab.go.id/bupati-yunus-wonda-ajak-masyarakat-bangun-kabupaten-jayapura/)
-- [Pemerintah Kabupaten Jayapura — satu tahun kepemimpinan](https://jayapurakab.go.id/satu-tahun-kepemimpinan-yunus-wonda-haris-yocku-komitmen-bangun-daerah/)
-- [PPID Kabupaten Jayapura — peningkatan ekonomi daerah](https://ppid.jayapurakab.go.id/peningkatan-ekonomi-bupati-yunus-wonda-ada-tahapan-yang-harus-dilakukan/)
-- [ANTARA — pelantikan Bupati dan Wakil Bupati](https://papuatengah.antaranews.com/berita/62201/yunus-wonda-dilantik-sebagai-bupati-jayapura)
+Pisahkan tulisan pribadi, informasi jabatan publik, dan pemberitaan pihak ketiga. Cantumkan sumber untuk fakta yang dapat diverifikasi. Gunakan foto dan video yang memiliki izin penggunaan. Jangan mengarang kutipan, pemikiran, pengalaman, atau aktivitas atas nama Yunus Wonda.
